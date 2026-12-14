@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Top 5 Albums of 2026</title>
+    <!-- Custom from-scratch stylesheet ONLY (no Bootstrap) -->
+    <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body>
+
+    <!-- Div 1: Top Navigation & Hero Banner -->
+    <div id="top" class="hero-section">
+        <nav class="top-nav">
+            <a href="index.html">&larr; Back to Professional Site</a>
+            <a href="resume.html">View Resume</a>
+            <a href="#top-albums">Top 5 Albums</a>
+            <a href="#media">Music Video</a>
+            <a href="#tableau-viz">Music Data</a>
+            <a href="app.html">Try My Web App &rarr;</a>
+        </nav>
+        <h1>My Top 5 Albums of 2026</h1>
+        <p class="subtitle">My favorite releases, standout tracks, and production vibes of the year</p>
+    </div>
+
+    <!-- Div 2: Main Content with Outer Ordered List + Inner Unordered Lists & 5 Album Covers -->
+    <div id="top-albums" class="content-card">
+        <h2>2026 Album Rankings &amp; Favorite Songs</h2>
+        <p>Ranked from #1 to #5, along with my favorite track and highlights from each project:</p>
+        
+        <!-- Outer Ordered List (<ol>) with Inner Unordered Lists (<ul>) -->
+        <ol class="era-list">
+            <li>
+                <strong>Kenny Mason — <em>BULLDAWG</em> (2026)</strong>
+                <img src="assets/bulldawg.jpg" alt="Kenny Mason BULLDAWG album cover" class="album-cover">
+                <ul>
+                    <li><strong>Favorite Song:</strong> "7ELEVEN"</li>
+                    <li>Gritty Atlanta energy mixed with alt-rock guitar textures</li>
+                    <li>High-intensity delivery and replay value</li>
+                </ul>
+            </li>
+            <li>
+                <strong>Don Toliver — <em>Nitrous</em> (2026)</strong>
+                <img src="assets/nitrous.jpg" alt="Don Toliver Nitrous album cover" class="album-cover">
+                <ul>
+                    <li><strong>Favorite Song:</strong> "War Hero"</li>
+                    <li>Late-night melodic trap production and atmospheric synths</li>
+                    <li>Smooth vocal hooks and seamless transitions</li>
+                </ul>
+            </li>
+            <li>
+                <strong>Ye — <em>Bully</em> (2026)</strong>
+                <img src="assets/bully.jpg" alt="Ye Bully album cover" class="album-cover">
+                <ul>
+                    <li><strong>Favorite Song:</strong> "All The Love"</li>
+                    <li>Sample-driven, minimalist production and distinct sonic direction</li>
+                </ul>
+            </li>
+            <li>
+                <strong>Steve Lacy — <em>Oh Yeah?</em> (2026)</strong>
+                <img src="assets/oh-yeah.jpg" alt="Steve Lacy Oh Yeah? album cover" class="album-cover">
+                <ul>
+                    <li><strong>Favorite Song:</strong> "The Feeling"</li>
+                    <li>Groovy, funk-infused basslines and Lo-Fi R&amp;B guitar work</li>
+                </ul>
+            </li>
+            <li>
+                <strong>A$AP Rocky — <em>Don't Be Dumb</em> (2026)</strong>
+                <img src="assets/dont-be-dumb.jpg" alt="A$AP Rocky Don't Be Dumb album cover" class="album-cover">
+                <ul>
+                    <li><strong>Favorite Song:</strong> "HELICOPTER"</li>
+                    <li>Experimental sample flips and boundary-pushing production</li>
+                </ul>
+            </li>
+        </ol>
+
+        <hr class="divider">
+
+        <h2 id="media">Featured Music Video: Steve Lacy — "The Feeling"</h2>
+        <p>Official music video from Steve Lacy's 2026 album <em>Oh Yeah?</em>:</p>
+        
+        <div class="video-wrapper">
+            <iframe 
+                src="https://www.youtube.com/embed/Qw20tg1v7Fc" 
+                title="Steve Lacy - the feeling (Official Video)" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <!-- Div 3: Live Interactive Tableau Visualization -->
+    <div id="tableau-viz" class="tableau-card">
+        <h2>Interactive Music &amp; Billboard Chart Data</h2>
+        <p>Explore Kanye West (Ye) Billboard chart history in the interactive Tableau visualization below:</p>
+
+        <div class="tableau-container">
+            <div class='tableauPlaceholder' id='viz1797286949384' style='position: relative'><noscript><a href='#'><img alt='Kanye West Billboard Hits ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ka&#47;KanyeBillboard&#47;KanyeSheet&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz' style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='KanyeBillboard&#47;KanyeSheet' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ka&#47;KanyeBillboard&#47;KanyeSheet&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
+            <script type='text/javascript'>
+                var divElement = document.getElementById('viz1797286949384');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                vizElement.style.width='100%';
+                vizElement.style.height=(divElement.offsetWidth*0.75)+'px';
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+        </div>
+
+        <p class="back-to-top"><a href="#top">Back to Top &uarr;</a></p>
+    </div>
+
+</body>
+</html>

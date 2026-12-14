@@ -1,0 +1,135 @@
+/* 1. Custom background color, default font family & font color */
+body {
+    background-color: #f4f1ea;
+    color: #1c1917;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.65;
+}
+
+/* 2. Hero header div styling */
+.hero-section {
+    background-color: #18181b;
+    color: #fafaf9;
+    padding: 35px 20px 45px 20px;
+    text-align: center;
+    border-bottom: 5px solid #b45309;
+}
+
+.hero-section h1 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 2.4rem;
+    margin: 20px 0 8px 0;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.subtitle {
+    color: #d6d3d1;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* 3. Top navigation links */
+.top-nav {
+    margin-bottom: 15px;
+}
+
+.top-nav a {
+    color: #fbbf24;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 12px;
+    font-size: 0.95rem;
+}
+
+.top-nav a:hover {
+    text-decoration: underline;
+    color: #ffffff;
+}
+
+/* 4. Main content div positioning & styling */
+.content-card {
+    max-width: 860px;
+    margin: 35px auto;
+    background-color: #ffffff;
+    padding: 35px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.content-card h2, .tableau-card h2 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #78350f;
+    margin-top: 0;
+}
+
+/* 5. Nested list spacing */
+.era-list > li {
+    margin-bottom: 24px;
+}
+
+.era-list ul {
+    margin-top: 6px;
+    color: #44403c;
+}
+
+/* 6. Uniform square styling for each album cover */
+.album-cover {
+    display: block;
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 10px 0 12px 0;
+    border: 2px solid #e7e5e4;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* 7. Responsive YouTube container */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 12px;
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+}
+
+/* 8. Tableau section div positioning & styling */
+.tableau-card {
+    max-width: 960px;
+    margin: 35px auto 60px auto;
+    background-color: #ffffff;
+    padding: 35px 40px;
+    border-radius: 10px;
+    border-top: 5px solid #b45309;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #e7e5e4;
+    margin: 30px 0;
+}
+
+.back-to-top {
+    text-align: center;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+.back-to-top a {
+    color: #92400e;
+    text-decoration: none;
+}
+
+.back-to-top a:hover {
+    text-decoration: underline;
+}

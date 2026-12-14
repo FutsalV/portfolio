@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Music &amp; Album Trivia Challenge</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f1ea;
+            color: #1c1917;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .top-bar {
+            background-color: #18181b;
+            color: #fafaf9;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #b45309;
+        }
+
+        .top-bar nav {
+            margin-bottom: 10px;
+        }
+
+        .top-bar a {
+            color: #fbbf24;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 14px;
+            font-size: 0.95rem;
+        }
+
+        .top-bar a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .top-bar h1 {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            margin: 8px 0 4px 0;
+            font-size: 2rem;
+            color: #ffffff;
+        }
+
+        .top-bar p {
+            margin: 0;
+            color: #d6d3d1;
+            font-size: 0.98rem;
+        }
+
+        .app-container {
+            max-width: 720px;
+            margin: 35px auto 60px auto;
+            background-color: #ffffff;
+            padding: 32px 36px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
+            border-top: 5px solid #b45309;
+        }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fafaf9;
+            border: 1px solid #e7e5e4;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .hud span.highlight {
+            color: #b45309;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background-color: #e7e5e4;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #b45309;
+            transition: width 0.3s ease;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background-color: #fef3c7;
+            color: #92400e;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.35rem;
+            color: #1c1917;
+            margin: 0 0 20px 0;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background-color: #fafaf9;
+            color: #1c1917;
+            border: 2px solid #d6d3d1;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #b45309;
+            background-color: #fffbeb;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2;
+            border-color: #dc2626;
+            color: #7f1d1d;
+        }
+
+        .feedback-box {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background-color: #f5f5f4;
+            border-left: 4px solid #78350f;
+            display: none;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .next-btn, .restart-btn {
+            margin-top: 20px;
+            background-color: #18181b;
+            color: #fbbf24;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .next-btn {
+            display: none;
+        }
+
+        .next-btn.show {
+            display: inline-block;
+        }
+
+        .next-btn:hover, .restart-btn:hover {
+            background-color: #27272a;
+            color: #ffffff;
+        }
+
+        .results-screen {
+            text-align: center;
+            display: none;
+        }
+
+        .results-screen.show {
+            display: block;
+        }
+
+        .final-score {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 2.6rem;
+            color: #b45309;
+            margin: 10px 0;
+        }
+
+        .rank-label {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1c1917;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <nav>
+            <a href="scratch.html">&larr; Back to Top 5 Albums Page</a>
+            <a href="index.html">Professional Portfolio</a>
+        </nav>
+        <h1>2026 Music &amp; Album Trivia</h1>
+        <p>Test your knowledge of 2026 standout albums, tours, singles, and deep cuts</p>
+    </div>
+
+    <div class="app-container">
+        <!-- Quiz View -->
+        <div id="quiz-view">
+            <div class="hud">
+                <div>Question: <span id="q-counter" class="highlight">1 / 8</span></div>
+                <div>Score: <span id="score-display" class="highlight">0</span></div>
+                <div>Streak: <span id="streak-display" class="highlight">0</span></div>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div id="category-badge" class="category-badge">2026 Tours</div>
+            <h2 id="question-text" class="question-text">Loading question...</h2>
+
+            <div id="options-grid" class="options-grid"></div>
+
+            <div id="feedback-box" class="feedback-box"></div>
+
+            <button id="next-btn" class="next-btn" onclick="nextQuestion()">Next Question &rarr;</button>
+        </div>
+
+        <!-- Results View -->
+        <div id="results-view" class="results-screen">
+            <div class="category-badge">Final Results</div>
+            <h2>Quiz Complete!</h2>
+            <div id="final-score" class="final-score">0 / 8</div>
+            <div id="rank-label" class="rank-label"></div>
+            <p id="summary-text"></p>
+            <button class="restart-btn" onclick="restartQuiz()">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                category: "2026 Tours",
+                question: "What was the name of Kenny Mason's 2026 tour?",
+                options: ["American Bulldog Tour", "Ruff Club World Tour", "9 Lives Tour", "Atlanta Underground Tour"],
+                answer: 0,
+                explanation: "Kenny Mason hit the road in 2026 on the American Bulldog Tour supporting 'BULLDAWG'."
+            },
+            {
+                category: "Chart Milestones",
+                question: "How many albums did Don Toliver have hit #1 on the charts in 2026?",
+                options: ["1", "2", "3", "4"],
+                answer: 1,
+                explanation: "Don Toliver landed 2 No. 1 albums on the Billboard 200 in 2026 with 'Octane' and 'Nitrous'."
+            },
+            {
+                category: "Album Rollouts",
+                question: "How many different versions of Ye's 'Bully' were released?",
+                options: ["2", "3", "5", "7"],
+                answer: 2,
+                explanation: "5 different versions of 'Bully' were released across its rollout."
+            },
+            {
+                category: "Lead Singles",
+                question: "What was Steve Lacy's single for his 2026 album 'Oh Yeah?'?",
+                options: ["Nice Shoes", "Bad Habit", "Dark Red", "Static"],
+                answer: 0,
+                explanation: "'Nice Shoes' served as the lead single ahead of Steve Lacy's album 'Oh Yeah?'."
+            },
+            {
+                category: "Release History",
+                question: "How long was A$AP Rocky's 'Don't Be Dumb' delayed before release?",
+                options: ["180 days", "365 days", "504 days", "730 days"],
+                answer: 2,
+                explanation: "'Don't Be Dumb' was delayed for 504 days before finally arriving in 2026."
+            },
+            {
+                category: "Production Credits",
+                question: "Who performs the talk/voice box on 'All The Love' from Ye's album 'Bully'?",
+                options: ["Roger Troutman", "Andre Troutman", "T-Pain", "Stevie Wonder"],
+                answer: 1,
+                explanation: "Andre Troutman performs the signature voice box on 'All The Love' from 'Bully'."
+            },
+            {
+                category: "Lyric Breakdown",
+                question: "On 'Stole Ya Flow' from 'Don't Be Dumb', who is A$AP Rocky dissing?",
+                options: ["Drake", "J. Cole", "Future", "Playboi Carti"],
+                answer: 0,
+                explanation: "A$AP Rocky takes aim at Drake on 'Stole Ya Flow'."
+            },
+            {
+                category: "2026 Chart Stats",
+                question: "How many rap albums hit #1 on the Billboard chart in 2026?",
+                options: ["4", "5", "7", "10"],
+                answer: 2,
+                explanation: "7 rap albums reached #1 on the Billboard chart in 2026."
+            }
+        ];
+
+        let currentIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let bestStreak = 0;
+
+        const qCounterEl = document.getElementById("q-counter");
+        const scoreDisplayEl = document.getElementById("score-display");
+        const streakDisplayEl = document.getElementById("streak-display");
+        const progressFillEl = document.getElementById("progress-fill");
+        const categoryBadgeEl = document.getElementById("category-badge");
+        const questionTextEl = document.getElementById("question-text");
+        const optionsGridEl = document.getElementById("options-grid");
+        const feedbackBoxEl = document.getElementById("feedback-box");
+        const nextBtnEl = document.getElementById("next-btn");
+        const quizViewEl = document.getElementById("quiz-view");
+        const resultsViewEl = document.getElementById("results-view");
+
+        function loadQuestion() {
+            const current = questions[currentIndex];
+            qCounterEl.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFillEl.style.width = `${(currentIndex / questions.length) * 100}%`;
+            categoryBadgeEl.textContent = current.category;
+            questionTextEl.textContent = current.question;
+
+            feedbackBoxEl.className = "feedback-box";
+            feedbackBoxEl.textContent = "";
+            nextBtnEl.className = "next-btn";
+            optionsGridEl.innerHTML = "";
+
+            current.options.forEach((optionText, index) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.textContent = optionText;
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsGridEl.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex, clickedBtn) {
+            const current = questions[currentIndex];
+            const allButtons = optionsGridEl.querySelectorAll(".option-btn");
+
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === current.answer) {
+                    btn.classList.add("correct");
+                }
+            });
+
+            if (selectedIndex === current.answer) {
+                score++;
+                streak++;
+                if (streak > bestStreak) bestStreak = streak;
+                feedbackBoxEl.innerHTML = `<strong>Correct!</strong> ${current.explanation}`;
+            } else {
+                clickedBtn.classList.add("wrong");
+                streak = 0;
+                feedbackBoxEl.innerHTML = `<strong>Not quite.</strong> ${current.explanation}`;
+            }
+
+            scoreDisplayEl.textContent = score;
+            streakDisplayEl.textContent = streak;
+            feedbackBoxEl.classList.add("show");
+            nextBtnEl.textContent = currentIndex === questions.length - 1 ? "See Final Score \u2192" : "Next Question \u2192";
+            nextBtnEl.classList.add("show");
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            progressFillEl.style.width = "100%";
+            quizViewEl.style.display = "none";
+            resultsViewEl.classList.add("show");
+
+            document.getElementById("final-score").textContent = `${score} / ${questions.length}`;
+
+            let rank = "Casual Listener";
+            if (score === questions.length) {
+                rank = "2026 Album Curator (Perfect Score!)";
+            } else if (score >= 6) {
+                rank = "Certified Music Head";
+            } else if (score >= 4) {
+                rank = "Solid Rotation";
+            }
+
+            document.getElementById("rank-label").textContent = `Rank: ${rank}`;
+            document.getElementById("summary-text").textContent =
+                `You answered ${score} out of ${questions.length} questions correctly with a best streak of ${bestStreak}.`;
+        }
+
+        function restartQuiz() {
+            currentIndex = 0;
+            score = 0;
+            streak = 0;
+            bestStreak = 0;
+            scoreDisplayEl.textContent = "0";
+            streakDisplayEl.textContent = "0";
+            resultsViewEl.classList.remove("show");
+            quizViewEl.style.display = "block";
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+</html>
